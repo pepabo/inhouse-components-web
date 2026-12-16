@@ -34,11 +34,11 @@
     text-decoration: underline;
 
     &:hover {
-      background: adapter.get-background-overlay-color($brightness: light, $state: hover);
+      background: adapter.get-background-overlay-color($brightness: default, $state: hover);
     }
 
     &:active {
-      background: adapter.get-background-overlay-color($brightness: light, $state: active);
+      background: adapter.get-background-overlay-color($brightness: default, $state: active);
     }
 
     &:focus-visible {
@@ -48,17 +48,17 @@
   }
 
   ._current {
-    color: adapter.get-text-color($brightness: light, $name: high_emphasis);
+    color: adapter.get-text-color($brightness: default, $name: high_emphasis);
     font-weight: bold;
-    background: adapter.get-surface-color(light, secondary);
+    background: adapter.get-surface-color(default, secondary);
   }
 
   ._truncation {
-    color: adapter.get-text-color($brightness: light, $name: low_emphasis);
+    color: adapter.get-text-color($brightness: default, $name: low_emphasis);
   }
 
   ._counter {
-    color: adapter.get-text-color($brightness: light, $name: high_emphasis);
+    color: adapter.get-text-color($brightness: default, $name: high_emphasis);
   }
 
   ._previous::before {

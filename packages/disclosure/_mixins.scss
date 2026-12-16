@@ -16,7 +16,7 @@
   &[open] > ._leading {
     background-color:
       adapter.get-background-overlay-color(
-        $brightness: light,
+        $brightness: default,
         $state: activated
       );
 
@@ -67,7 +67,7 @@
   list-style: none;
   background-color:
     adapter.get-background-overlay-color(
-      $brightness: light,
+      $brightness: default,
       $state: enabled
     );
   cursor: pointer;
@@ -80,7 +80,7 @@
   &.--hover {
     background-color:
       adapter.get-background-overlay-color(
-        $brightness: light,
+        $brightness: default,
         $state: hover
       );
   }
@@ -89,7 +89,7 @@
   &.--focused {
     background-color:
       adapter.get-background-overlay-color(
-        $brightness: light,
+        $brightness: default,
         $state: focused
       );
     outline: adapter.get-focus-ring-outline();

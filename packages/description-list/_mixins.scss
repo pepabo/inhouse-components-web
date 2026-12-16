@@ -150,7 +150,7 @@
   padding: 0;
   color:
     adapter-functions.get-text-color(
-      $brightness: light,
+      $brightness: default,
       $name: high_emphasis
     );
 }

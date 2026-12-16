@@ -23,7 +23,7 @@
   max-width: calc(100dvw - adapter.get-spacing-size(l) * 2);
   max-height: calc(100dvh - adapter.get-spacing-size(l) * 2);
   padding: adapter.get-spacing-size(l);
-  background: adapter.get-surface-color(light, primary);
+  background: adapter.get-surface-color(default, primary);
   border-radius: adapter.get-radius-size(m);
   animation: dialog-in 200ms ease-out;
 

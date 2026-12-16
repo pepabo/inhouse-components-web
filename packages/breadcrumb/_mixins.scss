@@ -75,7 +75,7 @@
   }
 
   ._current {
-    color: adapter.get-text-color($brightness: light, $name: high_emphasis);
+    color: adapter.get-text-color($brightness: default, $name: high_emphasis);
     text-decoration: none;
   }
 
