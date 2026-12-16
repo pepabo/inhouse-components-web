@@ -17,7 +17,9 @@ $text-color-tokens: map.get(
 /// @example
 ///   functions.get-text-color($brightness: light, $name: high_emphasis),
 ///   // #393c41
-@function get-text-color($brightness: light, $name: high_emphasis) {
+@function get-text-color($brightness: default, $name: high_emphasis) {
+  $brightness: helpers.resolve-brightness($brightness);
+
   $tokens: map.get($text-color-tokens, base);
   $available-brightnesses: helpers.get-brightnesses();
   $available-names:
@@ -99,11 +101,13 @@ $text-color-tokens: map.get(
 ///   // #ffffff
 @function get-button-text-color(
   $appearance: flat,
-  $brightness: light,
+  $brightness: default,
   $color: neutral,
   $own-brightness: light,
   $state: enabled
 ) {
+  $brightness: helpers.resolve-brightness($brightness);
+
   $available-appearances: helpers.get-button-appearances();
   $available-brightnesses: helpers.get-brightnesses();
   $available-colors: helpers.get-button-colors();

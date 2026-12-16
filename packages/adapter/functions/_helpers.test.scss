@@ -35,3 +35,18 @@
     true
   );
 }
+
+@function test-resolve-brightness-default() {
+  // 既定の明るさを持たないフレーバーでは light になる
+  @return assert.equals(
+    functions.resolve-brightness(default),
+    light
+  );
+}
+
+@function test-resolve-brightness-explicit() {
+  @return assert.equals(
+    functions.resolve-brightness(dark),
+    dark
+  );
+}

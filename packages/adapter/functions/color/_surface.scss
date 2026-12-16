@@ -20,7 +20,9 @@ $surface-color-tokens: map.get(
 /// @example
 ///   functions.get-surface-color(light, secondary)
 ///   // “#f7f8fa”
-@function get-surface-color($brightness: light, $priority: primary) {
+@function get-surface-color($brightness: default, $priority: primary) {
+  $brightness: helpers.resolve-brightness($brightness);
+
   $tokens: map.get($surface-color-tokens, base);
   $available-brightnesses: helpers.get-brightnesses();
   $available-priorities: helpers.get-priorities();
@@ -102,10 +104,12 @@ $surface-color-tokens: map.get(
 ///   // “#585c63”
 @function get-button-surface-color(
   $appearance: flat,
-  $brightness: light,
+  $brightness: default,
   $color: neutral,
   $state: enabled
 ) {
+  $brightness: helpers.resolve-brightness($brightness);
+
   $available-appearances: helpers.get-button-appearances();
   $available-brightnesses: helpers.get-brightnesses();
   $available-colors: helpers.get-button-colors();
@@ -209,11 +213,13 @@ $surface-color-tokens: map.get(
 ///   // “linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)), linear-gradient(#585c63, #585c63)”
 @function get-button-surface-image(
   $appearance: flat,
-  $brightness: light,
+  $brightness: default,
   $color: neutral,
   $own-brightness: light,
   $state: enabled
 ) {
+  $brightness: helpers.resolve-brightness($brightness);
+
   $available-appearances: helpers.get-button-appearances();
   $available-brightnesses: helpers.get-brightnesses();
   $available-colors: helpers.get-button-colors();
@@ -365,7 +371,7 @@ $surface-color-tokens: map.get(
 }
 
 @function get-radio-surface-color() {
-  @return get-surface-color($brightness: light, $priority: primary);
+  @return get-surface-color($brightness: default, $priority: primary);
 }
 
 /// スケルトン背景の背景色を取得します

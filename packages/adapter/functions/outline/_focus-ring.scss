@@ -11,7 +11,9 @@
 /// @example
 ///   outline: functions.get-focus-ring-outline()
 ///   // outline: 0.25rem solid #3e93de
-@function get-focus-ring-outline($brightness: light) {
+@function get-focus-ring-outline($brightness: default) {
+  $brightness: helpers.resolve-brightness($brightness);
+
   $width: border-size.get-focus-ring-size();
   $color: border-color.get-focus-ring-outline-color($brightness: $brightness);
 
