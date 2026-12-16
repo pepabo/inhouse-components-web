@@ -322,7 +322,7 @@ $surface-color-tokens: map.get(
   @if list.index($states, selected) != null or list.index($states, mixed) != null {
     @return map.get($tokens, selected);
   } @else {
-    @return primitive-color.get-primitive-color(white, 1000);
+    @return map.get($tokens, enabled);
   }
 }
 
