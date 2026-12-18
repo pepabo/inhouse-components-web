@@ -20,7 +20,9 @@ $border-color-tokens: map.get(
 /// @example
 ///   functions.get-border-color($brightness: light, $name: high_emphasis)
 ///   // ”rgba(57, 60, 65, 0.3)”
-@function get-border-color($brightness: light, $name: high_emphasis) {
+@function get-border-color($brightness: default, $name: high_emphasis) {
+  $brightness: helpers.resolve-brightness($brightness);
+
   $tokens: map.get($border-color-tokens, base);
   $available-brightnesses: helpers.get-brightnesses();
   $available-names:
@@ -143,7 +145,7 @@ $border-color-tokens: map.get(
   @if list.index($states, selected) != null or list.index($states, mixed) != null {
     @return surface-color.get-checkbox-surface-color($states: (selected));
   } @else {
-    @return get-border-color($brightness: light, $name: mid_emphasis);
+    @return get-border-color($brightness: default, $name: mid_emphasis);
   }
 }
 
@@ -181,7 +183,9 @@ $border-color-tokens: map.get(
   }
 }
 
-@function get-focus-ring-outline-color($brightness: light,) {
+@function get-focus-ring-outline-color($brightness: default,) {
+  $brightness: helpers.resolve-brightness($brightness);
+
   $focus-ring-color-tokens: map.get(
     map.get(tokens.$tokens, color),
     focus-ring
@@ -263,7 +267,7 @@ $border-color-tokens: map.get(
   @if list.index($states, selected) != null {
     @return text-color.get-radio-text-color($states: (selected));
   } @else {
-    @return get-border-color($brightness: light, $name: mid_emphasis);
+    @return get-border-color($brightness: default, $name: mid_emphasis);
   }
 }
 

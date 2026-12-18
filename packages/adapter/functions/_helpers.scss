@@ -5,6 +5,7 @@
 @use "sass:string";
 @use "sass:meta";
 @use "@pepabo-inhouse/constants/variables" as constants;
+@use "@pepabo-inhouse/flavor/tokens" as flavor-tokens;
 @use "../error-message";
 
 /// 状態のパターンを配列で取得します
@@ -287,6 +288,33 @@
   @return constants.$thumbnail-sizes;
 }
 
+/// 明るさの`default`を、フレーバーの既定の明るさに解決します。
+/// フレーバーに既定の明るさがなければ`light`を返します。`default`以外はそのまま返します
+///
+/// @group helper
+/// @example
+///   functions.resolve-brightness(default)
+///   // light
+@function resolve-brightness($brightness) {
+  @if $brightness != default {
+    @return $brightness;
+  }
+
+  $theme: map.get(flavor-tokens.$tokens, theme);
+
+  @if $theme == null {
+    @return light;
+  }
+
+  $default: map.get($theme, brightness, default);
+
+  @if $default == null {
+    @return light;
+  }
+
+  @return $default;
+}
+
 /// 背景色がlightかdarkかを判定します
 ///
 /// @group helper
@@ -397,9 +425,11 @@
 ///   // light
 @function get-button-background-overlay-brightness(
   $appearance: flat,
-  $brightness: light,
+  $brightness: default,
   $own-brightness: light
 ) {
+  $brightness: resolve-brightness($brightness);
+
   // 面を持たないAppearanceの時、Overlay Colorは自身のBrightnessによってではなく、背景のBrightnessによって決まる
   // outlinedは明るい面の上では白い面を持つが、その場合 $own-brightness も light になるため結果は変わらない
   @if $appearance == transparent or $appearance == outlined {

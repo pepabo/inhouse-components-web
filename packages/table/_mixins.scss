@@ -9,7 +9,7 @@
 
   color:
     adapter.get-text-color(
-      $brightness: light,
+      $brightness: default,
       $name: high_emphasis
     );
   border-collapse: collapse;
@@ -56,11 +56,11 @@
 
   th {
     font-weight: bold;
-    border-bottom: adapter.get-table-border-size() solid adapter.get-border-color($brightness: light, $name: high_emphasis);
+    border-bottom: adapter.get-table-border-size() solid adapter.get-border-color($brightness: default, $name: high_emphasis);
   }
 
   td {
-    border-bottom: adapter.get-table-border-size() solid adapter.get-border-color($brightness: light, $name: mid_emphasis);
+    border-bottom: adapter.get-table-border-size() solid adapter.get-border-color($brightness: default, $name: mid_emphasis);
   }
 
   @if map.get($option, hasBackground) == true {
@@ -96,17 +96,17 @@
 
 @mixin -background-rule {
   tr:nth-child(even) td {
-    background-color: adapter.get-surface-color(light, secondary);
+    background-color: adapter.get-surface-color(default, secondary);
   }
 
   tr:nth-child(odd) td {
-    background-color: adapter.get-surface-color(light, primary);
+    background-color: adapter.get-surface-color(default, primary);
   }
 }
 
 @mixin -grid-border {
   th,
   td {
-    border: adapter.get-table-border-size() solid adapter.get-border-color($brightness: light, $name: mid_emphasis);
+    border: adapter.get-table-border-size() solid adapter.get-border-color($brightness: default, $name: mid_emphasis);
   }
 }

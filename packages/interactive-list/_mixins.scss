@@ -47,7 +47,7 @@
       &.--focused {
         background-color:
           adapter-functions.get-background-overlay-color(
-            $brightness: light,
+            $brightness: default,
             $state: focused
           );
         outline: none;
@@ -57,7 +57,7 @@
       &.--hover {
         background-color:
           adapter-functions.get-background-overlay-color(
-            $brightness: light,
+            $brightness: default,
             $state: hover
           );
         cursor: pointer;
@@ -138,7 +138,7 @@
     &.--disabled > * {
       background-color:
         adapter-functions.get-background-overlay-color(
-          $brightness: light,
+          $brightness: default,
           $state: disabled
         );
       opacity: adapter-functions.get-disabled-surface-opacity();
@@ -146,7 +146,7 @@
       &:hover {
         background-color:
           adapter-functions.get-background-overlay-color(
-            $brightness: light,
+            $brightness: default,
             $state: disabled
           );
         cursor: not-allowed;
@@ -156,7 +156,7 @@
     &.--selected > * {
       background-color:
         adapter-functions.get-background-overlay-color(
-          $brightness: light,
+          $brightness: default,
           $state: selected
         );
 
@@ -164,7 +164,7 @@
       &:hover {
         background-color:
           adapter-functions.get-background-overlay-color(
-            $brightness: light,
+            $brightness: default,
             $state: selected
           );
       }
@@ -174,7 +174,7 @@
       font-weight: bold;
       background-color:
         adapter-functions.get-background-overlay-color(
-          $brightness: light,
+          $brightness: default,
           $state: activated
         );
 
@@ -182,7 +182,7 @@
       &:hover {
         background-color:
           adapter-functions.get-background-overlay-color(
-            $brightness: light,
+            $brightness: default,
             $state: activated
           );
       }
@@ -211,7 +211,7 @@
       &.--dragged {
         background-color:
           adapter-functions.get-background-overlay-color(
-            $brightness: light,
+            $brightness: default,
             $state: dragged
           );
         box-shadow: adapter-functions.get-elevation-box-shadow($level: 3);
@@ -433,7 +433,7 @@
   padding: 0 adapter-functions.get-gap-size($level: m);
   background-color:
     adapter-functions.get-background-overlay-color(
-      $brightness: light,
+      $brightness: default,
       $state: enabled
     );
 

@@ -58,7 +58,7 @@
   }
 }
 
-@function get-outline($states: (enabled), $brightness: light) {
+@function get-outline($states: (enabled), $brightness: default) {
   $available-states: adapter.get-states();
 
   @each $state in $states {

@@ -19,7 +19,7 @@
   tr {
     color:
       adapter-functions.get-text-color(
-        $brightness: light,
+        $brightness: default,
         $name: high_emphasis
       );
   }
@@ -40,7 +40,7 @@
     tr {
       background-color:
         adapter-functions.get-background-overlay-color(
-          $brightness: light,
+          $brightness: default,
           $state: enabled
         );
       cursor: default;
@@ -49,7 +49,7 @@
       &.--hover {
         background-color:
           adapter-functions.get-background-overlay-color(
-            $brightness: light,
+            $brightness: default,
             $state: hover
           );
       }
@@ -57,7 +57,7 @@
       &.--disabled {
         background-color:
           adapter-functions.get-background-overlay-color(
-            $brightness: light,
+            $brightness: default,
             $state: disabled
           );
         opacity: adapter-functions.get-disabled-surface-opacity();
@@ -66,7 +66,7 @@
         &.--hover {
           background-color:
             adapter-functions.get-background-overlay-color(
-              $brightness: light,
+              $brightness: default,
               $state: disabled
             );
         }
@@ -75,7 +75,7 @@
       &.--selected {
         background-color:
           adapter-functions.get-background-overlay-color(
-            $brightness: light,
+            $brightness: default,
             $state: selected
           );
 
@@ -83,7 +83,7 @@
         &.--hover {
           background-color:
             adapter-functions.get-background-overlay-color(
-              $brightness: light,
+              $brightness: default,
               $state: selected
             );
         }
@@ -96,7 +96,7 @@
         &.--dragged {
           background-color:
             adapter-functions.get-background-overlay-color(
-              $brightness: light,
+              $brightness: default,
               $state: dragged
             );
           box-shadow: adapter-functions.get-elevation-box-shadow($level: 3);
@@ -150,7 +150,7 @@
   tr {
     color:
       adapter-functions.get-text-color(
-        $brightness: light,
+        $brightness: default,
         $name: high_emphasis
       );
   }
@@ -180,7 +180,7 @@
     tr {
       background-color:
         adapter-functions.get-background-overlay-color(
-          $brightness: light,
+          $brightness: default,
           $state: enabled
         );
       cursor: default;
@@ -262,7 +262,7 @@
   text-align: start;
   background-color:
     adapter-functions.get-surface-color(
-      $brightness: light,
+      $brightness: default,
       $priority: primary
     );
 }

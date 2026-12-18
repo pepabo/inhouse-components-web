@@ -82,7 +82,7 @@
 
 @mixin -appearance-rule($appearance: filled) {
   @if $appearance == outlined {
-    border: 1px solid adapter.get-border-color($brightness: light, $name: low_emphasis);
+    border: 1px solid adapter.get-border-color($brightness: default, $name: low_emphasis);
   } @else if $appearance == elevated {
     @include adapter.elevation(1);
   } @else if $appearance == filled {
@@ -92,11 +92,11 @@
 
 @mixin -color-rule($color: primary) {
   @if $color == primary {
-    background: adapter.get-surface-color($brightness: light, $priority: primary);
+    background: adapter.get-surface-color($brightness: default, $priority: primary);
   } @else if $color == secondary {
-    background: adapter.get-surface-color($brightness: light, $priority: secondary);
+    background: adapter.get-surface-color($brightness: default, $priority: secondary);
   } @else if $color == tertiary {
-    background: adapter.get-surface-color($brightness: light, $priority: tertiary);
+    background: adapter.get-surface-color($brightness: default, $priority: tertiary);
   }
 }
 
