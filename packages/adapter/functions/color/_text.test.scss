@@ -76,3 +76,16 @@
     #393c41
   );
 }
+
+@function test-get-button-text-color-transparent-on-dark-surface() {
+  // 暗い面用の色を持たないフレーバーでは、色によらず白いインクを選ぶ
+  @return assert.equals(
+    functions.get-button-text-color(
+      $appearance: transparent,
+      $brightness: dark,
+      $color: interactive,
+      $state: enabled
+    ),
+    #ffffff
+  );
+}

@@ -7,3 +7,11 @@
     #585c63
   );
 }
+
+@function test-get-button-dark-color-without-tokens() {
+  // 暗い面用の色を持たないフレーバーでは null
+  @return assert.equals(
+    functions.get-button-dark-color($color: interactive),
+    null
+  );
+}
