@@ -156,6 +156,12 @@ $text-color-tokens: map.get(
     @if $brightness == light {
       @return button-color.get-button-color($color: $color);
     } @else if $brightness == dark {
+      $dark-color: button-color.get-button-dark-color($color: $color);
+
+      @if $dark-color != null {
+        @return $dark-color;
+      }
+
       @return get-text-color($brightness: dark, $name: high_emphasis);
     }
   } @else if $appearance == hollow {

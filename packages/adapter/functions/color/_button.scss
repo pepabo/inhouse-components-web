@@ -25,3 +25,19 @@ $button-color-tokens: map.get(
     @return map.get($tokens, $color);
   }
 }
+
+/// 暗い面に置いた、地を持たないボタンの色を取得します。フレーバーに暗い面用の色がなければ null を返します
+///
+/// @group color
+/// @example
+///   functions.get-button-dark-color(interactive)
+///   // null
+@function get-button-dark-color($color: neutral) {
+  $tokens: map.get($button-color-tokens, dark);
+
+  @if $tokens == null {
+    @return null;
+  }
+
+  @return map.get($tokens, $color);
+}
